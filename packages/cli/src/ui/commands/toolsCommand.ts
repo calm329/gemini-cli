@@ -16,6 +16,7 @@ export const toolsCommand: SlashCommand = {
   description: 'List available Gemini CLI tools. Usage: /tools [desc]',
   kind: CommandKind.BUILT_IN,
   autoExecute: false,
+  argsSpec: { max: 1 },
   action: async (context: CommandContext, args?: string): Promise<void> => {
     const subCommand = args?.trim();
 

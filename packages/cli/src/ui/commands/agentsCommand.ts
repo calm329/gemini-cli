@@ -13,6 +13,7 @@ const agentsListCommand: SlashCommand = {
   description: 'List available local and remote agents',
   kind: CommandKind.BUILT_IN,
   autoExecute: true,
+  argsSpec: { max: 0 },
   action: async (context: CommandContext) => {
     const { config } = context.services;
     if (!config) {
@@ -54,6 +55,7 @@ const agentsRefreshCommand: SlashCommand = {
   name: 'refresh',
   description: 'Reload the agent registry',
   kind: CommandKind.BUILT_IN,
+  argsSpec: { max: 0 },
   action: async (context: CommandContext) => {
     const { config } = context.services;
     const agentRegistry = config?.getAgentRegistry();

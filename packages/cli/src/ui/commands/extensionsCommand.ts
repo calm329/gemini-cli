@@ -596,6 +596,7 @@ const listExtensionsCommand: SlashCommand = {
   description: 'List active extensions',
   kind: CommandKind.BUILT_IN,
   autoExecute: true,
+  argsSpec: { max: 0 },
   action: listAction,
 };
 
@@ -604,6 +605,7 @@ const updateExtensionsCommand: SlashCommand = {
   description: 'Update extensions. Usage: update <extension-names>|--all',
   kind: CommandKind.BUILT_IN,
   autoExecute: false,
+  argsSpec: { min: 1 },
   action: updateAction,
   completion: completeExtensions,
 };
@@ -613,6 +615,7 @@ const disableCommand: SlashCommand = {
   description: 'Disable an extension',
   kind: CommandKind.BUILT_IN,
   autoExecute: false,
+  argsSpec: { min: 1 },
   action: disableAction,
   completion: completeExtensionsAndScopes,
 };
@@ -622,6 +625,7 @@ const enableCommand: SlashCommand = {
   description: 'Enable an extension',
   kind: CommandKind.BUILT_IN,
   autoExecute: false,
+  argsSpec: { min: 1 },
   action: enableAction,
   completion: completeExtensionsAndScopes,
 };
@@ -631,6 +635,7 @@ const installCommand: SlashCommand = {
   description: 'Install an extension from a git repo or local path',
   kind: CommandKind.BUILT_IN,
   autoExecute: false,
+  argsSpec: { min: 1, max: 1 },
   action: installAction,
 };
 
@@ -639,6 +644,7 @@ const linkCommand: SlashCommand = {
   description: 'Link an extension from a local path',
   kind: CommandKind.BUILT_IN,
   autoExecute: false,
+  argsSpec: { min: 1, max: 1 },
   action: linkAction,
 };
 
@@ -647,6 +653,7 @@ const uninstallCommand: SlashCommand = {
   description: 'Uninstall an extension',
   kind: CommandKind.BUILT_IN,
   autoExecute: false,
+  argsSpec: { min: 1, max: 1 },
   action: uninstallAction,
   completion: completeExtensions,
 };
@@ -656,6 +663,7 @@ const exploreExtensionsCommand: SlashCommand = {
   description: 'Open extensions page in your browser',
   kind: CommandKind.BUILT_IN,
   autoExecute: true,
+  argsSpec: { max: 0 },
   action: exploreAction,
 };
 
@@ -664,6 +672,7 @@ const restartCommand: SlashCommand = {
   description: 'Restart all extensions',
   kind: CommandKind.BUILT_IN,
   autoExecute: false,
+  argsSpec: { min: 1 },
   action: restartAction,
   completion: completeExtensions,
 };

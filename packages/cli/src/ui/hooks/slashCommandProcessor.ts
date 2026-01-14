@@ -44,7 +44,7 @@ import { CommandService } from '../../services/CommandService.js';
 import { BuiltinCommandLoader } from '../../services/BuiltinCommandLoader.js';
 import { FileCommandLoader } from '../../services/FileCommandLoader.js';
 import { McpPromptLoader } from '../../services/McpPromptLoader.js';
-import { parseSlashCommand } from '../../utils/commands.js';
+import { parseSlashCommand, validateArgs } from '../../utils/commands.js';
 import {
   type ExtensionUpdateAction,
   type ExtensionUpdateStatus,
@@ -358,6 +358,20 @@ export const useSlashCommandProcessor = (
 
       try {
         if (commandToExecute) {
+          const argsError = validateArgs(
+            args,
+            commandToExecute.argsSpec,
+            resolvedCommandPath,
+          );
+          if (argsError) {
+            addMessage({
+              type: MessageType.ERROR,
+              content: argsError,
+              timestamp: new Date(),
+            });
+            return { type: 'handled' };
+          }
+
           if (commandToExecute.action) {
             const fullCommandContext: CommandContext = {
               ...commandContext,

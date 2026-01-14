@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { parseSlashCommand } from './commands.js';
+import { parseSlashCommand, countArgs, validateArgs } from './commands.js';
 import { CommandKind, type SlashCommand } from '../ui/commands/types.js';
 
 // Mock command structure for testing
@@ -136,5 +136,75 @@ describe('parseSlashCommand', () => {
     expect(result.commandToExecute).toBeUndefined();
     expect(result.args).toBe('');
     expect(result.canonicalPath).toEqual([]);
+  });
+});
+
+describe('countArgs', () => {
+  it('should return 0 for empty string', () => {
+    expect(countArgs('')).toBe(0);
+  });
+
+  it('should return 0 for whitespace-only string', () => {
+    expect(countArgs('   ')).toBe(0);
+  });
+
+  it('should return 1 for a single argument', () => {
+    expect(countArgs('foo')).toBe(1);
+  });
+
+  it('should return 2 for two arguments', () => {
+    expect(countArgs('foo bar')).toBe(2);
+  });
+
+  it('should handle multiple spaces between arguments', () => {
+    expect(countArgs('foo   bar   baz')).toBe(3);
+  });
+
+  it('should handle leading and trailing whitespace', () => {
+    expect(countArgs('  foo bar  ')).toBe(2);
+  });
+});
+
+describe('validateArgs', () => {
+  it('should return undefined when argsSpec is undefined', () => {
+    expect(validateArgs('foo bar', undefined, ['test'])).toBeUndefined();
+  });
+
+  it('should return undefined when args count is within range', () => {
+    expect(validateArgs('', { max: 0 }, ['test'])).toBeUndefined();
+    expect(validateArgs('foo', { min: 1, max: 1 }, ['test'])).toBeUndefined();
+    expect(
+      validateArgs('foo bar', { min: 1, max: 3 }, ['test']),
+    ).toBeUndefined();
+  });
+
+  it('should return error when args count is below minimum', () => {
+    const result = validateArgs('', { min: 1 }, ['test']);
+    expect(result).toBe('/test requires at least 1 argument.');
+  });
+
+  it('should return error when args count is below minimum (plural)', () => {
+    const result = validateArgs('foo', { min: 3 }, ['test']);
+    expect(result).toBe('/test requires at least 3 arguments, but got 1.');
+  });
+
+  it('should return error when args count exceeds maximum of 0', () => {
+    const result = validateArgs('foo', { max: 0 }, ['agents', 'list']);
+    expect(result).toBe('/agents list does not accept any arguments.');
+  });
+
+  it('should return error when args count exceeds maximum of 1', () => {
+    const result = validateArgs('foo bar', { max: 1 }, ['test']);
+    expect(result).toBe('/test accepts at most 1 argument, but got 2.');
+  });
+
+  it('should return error when args count exceeds maximum (plural)', () => {
+    const result = validateArgs('foo bar baz qux', { max: 2 }, ['test']);
+    expect(result).toBe('/test accepts at most 2 arguments, but got 4.');
+  });
+
+  it('should format command path correctly', () => {
+    const result = validateArgs('foo', { max: 0 }, ['agents', 'list']);
+    expect(result).toContain('/agents list');
   });
 });

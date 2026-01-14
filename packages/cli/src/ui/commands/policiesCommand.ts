@@ -12,6 +12,7 @@ const listPoliciesCommand: SlashCommand = {
   description: 'List all active policies',
   kind: CommandKind.BUILT_IN,
   autoExecute: true,
+  argsSpec: { max: 0 },
   action: async (context) => {
     const { config } = context.services;
     if (!config) {

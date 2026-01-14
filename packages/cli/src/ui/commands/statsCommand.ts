@@ -46,6 +46,7 @@ export const statsCommand: SlashCommand = {
   description: 'Check session stats. Usage: /stats [session|model|tools]',
   kind: CommandKind.BUILT_IN,
   autoExecute: false,
+  argsSpec: { max: 0 },
   action: async (context: CommandContext) => {
     await defaultSessionView(context);
   },
@@ -55,6 +56,7 @@ export const statsCommand: SlashCommand = {
       description: 'Show session-specific usage statistics',
       kind: CommandKind.BUILT_IN,
       autoExecute: true,
+      argsSpec: { max: 0 },
       action: async (context: CommandContext) => {
         await defaultSessionView(context);
       },
@@ -64,6 +66,7 @@ export const statsCommand: SlashCommand = {
       description: 'Show model-specific usage statistics',
       kind: CommandKind.BUILT_IN,
       autoExecute: true,
+      argsSpec: { max: 0 },
       action: (context: CommandContext) => {
         context.ui.addItem({
           type: MessageType.MODEL_STATS,
@@ -75,6 +78,7 @@ export const statsCommand: SlashCommand = {
       description: 'Show tool-specific usage statistics',
       kind: CommandKind.BUILT_IN,
       autoExecute: true,
+      argsSpec: { max: 0 },
       action: (context: CommandContext) => {
         context.ui.addItem({
           type: MessageType.TOOL_STATS,

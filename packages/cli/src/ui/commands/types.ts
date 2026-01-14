@@ -166,6 +166,11 @@ export enum CommandKind {
   AGENT = 'agent',
 }
 
+export interface ArgsSpec {
+  min?: number;
+  max?: number;
+}
+
 // The standardized contract for any command in the system.
 export interface SlashCommand {
   name: string;
@@ -186,6 +191,8 @@ export interface SlashCommand {
   // Optional metadata for extension commands
   extensionName?: string;
   extensionId?: string;
+
+  argsSpec?: ArgsSpec;
 
   // The action to run. Optional for parent commands that only group sub-commands.
   action?: (

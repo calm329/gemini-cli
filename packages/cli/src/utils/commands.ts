@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { type SlashCommand } from '../ui/commands/types.js';
+import { type SlashCommand, type ArgsSpec } from '../ui/commands/types.js';
 
 export type ParsedSlashCommand = {
   commandToExecute: SlashCommand | undefined;
@@ -68,4 +68,46 @@ export const parseSlashCommand = (
   const args = parts.slice(pathIndex).join(' ');
 
   return { commandToExecute, args, canonicalPath };
+};
+
+export const countArgs = (args: string): number => {
+  const trimmed = args.trim();
+  if (trimmed === '') {
+    return 0;
+  }
+  return trimmed.split(/\s+/).length;
+};
+
+export const validateArgs = (
+  args: string,
+  argsSpec: ArgsSpec | undefined,
+  commandPath: string[],
+): string | undefined => {
+  if (!argsSpec) {
+    return undefined;
+  }
+
+  const argCount = countArgs(args);
+  const min = argsSpec.min ?? 0;
+  const max = argsSpec.max;
+  const commandName = `/${commandPath.join(' ')}`;
+
+  if (argCount < min) {
+    if (min === 1) {
+      return `${commandName} requires at least 1 argument.`;
+    }
+    return `${commandName} requires at least ${min} arguments, but got ${argCount}.`;
+  }
+
+  if (max !== undefined && argCount > max) {
+    if (max === 0) {
+      return `${commandName} does not accept any arguments.`;
+    }
+    if (max === 1) {
+      return `${commandName} accepts at most 1 argument, but got ${argCount}.`;
+    }
+    return `${commandName} accepts at most ${max} arguments, but got ${argCount}.`;
+  }
+
+  return undefined;
 };

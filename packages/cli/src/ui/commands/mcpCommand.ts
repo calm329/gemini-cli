@@ -279,6 +279,7 @@ const listCommand: SlashCommand = {
   description: 'List configured MCP servers and tools',
   kind: CommandKind.BUILT_IN,
   autoExecute: true,
+  argsSpec: { max: 0 },
   action: (context) => listAction(context),
 };
 
@@ -288,6 +289,7 @@ const descCommand: SlashCommand = {
   description: 'List configured MCP servers and tools with descriptions',
   kind: CommandKind.BUILT_IN,
   autoExecute: true,
+  argsSpec: { max: 0 },
   action: (context) => listAction(context, true),
 };
 
@@ -297,6 +299,7 @@ const schemaCommand: SlashCommand = {
     'List configured MCP servers and tools with descriptions and schemas',
   kind: CommandKind.BUILT_IN,
   autoExecute: true,
+  argsSpec: { max: 0 },
   action: (context) => listAction(context, true, true),
 };
 
@@ -305,6 +308,7 @@ const refreshCommand: SlashCommand = {
   description: 'Restarts MCP servers',
   kind: CommandKind.BUILT_IN,
   autoExecute: true,
+  argsSpec: { max: 0 },
   action: async (
     context: CommandContext,
   ): Promise<void | SlashCommandActionReturn> => {

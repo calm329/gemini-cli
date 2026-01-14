@@ -15,6 +15,7 @@ export const modelCommand: SlashCommand = {
   description: 'Opens a dialog to configure the model',
   kind: CommandKind.BUILT_IN,
   autoExecute: true,
+  argsSpec: { max: 0 },
   action: async (context: CommandContext) => {
     if (context.services.config) {
       await context.services.config.refreshUserQuota();

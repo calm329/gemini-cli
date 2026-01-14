@@ -16,6 +16,7 @@ export const resumeCommand: SlashCommand = {
   description: 'Browse and resume auto-saved conversations',
   kind: CommandKind.BUILT_IN,
   autoExecute: true,
+  argsSpec: { max: 0 },
   action: async (
     _context: CommandContext,
     _args: string,
